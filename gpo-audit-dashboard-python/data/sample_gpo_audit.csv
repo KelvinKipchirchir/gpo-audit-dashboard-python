@@ -1,0 +1,9 @@
+GPO Name,Scope,Department,Settings Category,Configured Value,Security Impact,Status,Owner,Last Reviewed
+ALLOW - Logging in with DA accounts,County Wide,IT,Security Settings,No settings defined,High,Needs Review,Bill Davis,2026-06-15
+Chrome AutoUpdate,County Wide,All Departments,Administrative Templates,Enabled,Medium,Configured,IT Systems,2026-06-18
+Mapped Drives - Auditor,Department Specific,Auditor,Drive Mapping,Enabled,Low,Configured,Auditor IT,2026-06-20
+Screen Saver Policy,Department Specific,Auditor,User Configuration,Enabled,Medium,Configured,IT Systems,2026-06-21
+Trusted Sites - County,County Wide,All Departments,Internet Settings,Enabled,Medium,Configured,IT Systems,2026-06-22
+Legacy Compatibility Mode,County Wide,All Departments,Browser Settings,Enabled,High,Needs Review,IT Systems,2026-06-24
+Printer Mapping - BOCC,Department Specific,BOCC,Printer Mapping,Enabled,Low,Configured,BOCC IT,2026-06-25
+WUDO Settings by OU,County Wide,All Departments,Windows Update,Enabled,Medium,Configured,IT Systems,2026-06-26

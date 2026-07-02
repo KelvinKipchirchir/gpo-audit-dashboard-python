@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GPO Audit Dashboard</title><link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}"></head>
+<body><header><h1>GPO Audit Dashboard</h1><p>Internal reporting tool for Active Directory Group Policy review</p></header><main>
+<section class="metrics"><div><span>Total GPOs</span><strong>{{ metrics.total_gpos }}</strong></div><div><span>Configured</span><strong>{{ metrics.configured }}</strong></div><div><span>Needs Review</span><strong>{{ metrics.needs_review }}</strong></div><div><span>High Impact</span><strong>{{ metrics.high_impact }}</strong></div></section>
+<section class="panel"><form method="get" class="filters">
+<label>Scope<select name="scope"><option value="">All</option>{% for value in options.scopes %}<option value="{{ value }}" {% if selected['Scope'] == value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select></label>
+<label>Department<select name="department"><option value="">All</option>{% for value in options.departments %}<option value="{{ value }}" {% if selected['Department'] == value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select></label>
+<label>Status<select name="status"><option value="">All</option>{% for value in options.statuses %}<option value="{{ value }}" {% if selected['Status'] == value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select></label>
+<label>Security Impact<select name="impact"><option value="">All</option>{% for value in options.impacts %}<option value="{{ value }}" {% if selected['Security Impact'] == value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select></label>
+<button type="submit">Apply Filters</button><a class="button secondary" href="/">Reset</a><a class="button" href="{{ url_for('export_csv', **request.args) }}">Export CSV</a></form></section>
+<section class="panel"><h2>Audit Results</h2><table><thead><tr><th>GPO Name</th><th>Scope</th><th>Department</th><th>Settings Category</th><th>Status</th><th>Security Impact</th><th>Owner</th></tr></thead><tbody>
+{% for row in rows %}<tr><td>{{ row['GPO Name'] }}</td><td>{{ row['Scope'] }}</td><td>{{ row['Department'] }}</td><td>{{ row['Settings Category'] }}</td><td>{{ row['Status'] }}</td><td><span class="impact">{{ row['Security Impact'] }}</span></td><td>{{ row['Owner'] }}</td></tr>{% endfor %}
+</tbody></table></section></main></body></html>
